@@ -1,6 +1,5 @@
 package dev.freedive
 
-import com.google.mlkit.genai.prompt.Generation
 import com.google.mlkit.genai.prompt.GenerativeModel
 import java.net.Proxy
 import java.util.concurrent.TimeUnit
@@ -49,7 +48,8 @@ internal class ModelTransport(private var client: OkHttpClient? = null) : AutoCl
     @Synchronized
     fun phone(): GenerativeModel {
         if (closed) throw ProviderFailure(PlannerError.CANCELLED)
-        return phone ?: Generation.getClient().also { phone = it }
+        // Uses the variant that phoneModelSetup found AVAILABLE.
+        return phone ?: phoneClient().also { phone = it }
     }
 
     @Synchronized

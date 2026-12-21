@@ -3,6 +3,8 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <queries>
         <package android:name="inc.fun.joyride" />
+        <package android:name="com.google.android.aicore" />
+        <package android:name="com.google.android.as" />
         <intent><action android:name="android.speech.RecognitionService" /></intent>
         <intent><action android:name="android.provider.Telephony.SMS_DELIVER" /></intent>
         <intent>
@@ -34,6 +36,10 @@
         <activity android:name=".PipEntry" android:exported="false"
             android:theme="@android:style/Theme.NoDisplay" android:taskAffinity=""
             android:noHistory="true" android:excludeFromRecents="true" />
+        <activity android:name=".NanoHost" android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:taskAffinity=""
+            android:noHistory="true" android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|uiMode|density" />
         <activity android:name=".PipEntrySettings" android:exported="false" android:theme="@style/PipTheme" />
         <activity android:name=".PipSettings" android:exported="false" android:theme="@style/PipTheme" />
         <activity android:name=".LiveSettings" android:exported="false" android:theme="@style/PipTheme" />
